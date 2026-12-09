@@ -1,0 +1,1512 @@
+
+.app {
+  max-width: 1100px;
+  min-height: 100vh;
+  margin: 0 auto;
+  background: #f4f6f8;
+}
+
+/* Верхняя панель */
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 20px;
+  background: #ffffff;
+  border-bottom: 1px solid #e8edf2;
+}
+
+.brand {
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.8px;
+  color: #153d60;
+}
+
+.brand span {
+  color: #3977c5;
+  margin-left: 4px;
+}
+
+.support-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border: none;
+  border-radius: 12px;
+  background: #f0f4f8;
+  color: #153d60;
+}
+
+/* Главная страница */
+
+.home-page {
+  padding: 24px 16px 40px;
+}
+
+.welcome {
+  margin-bottom: 24px;
+}
+
+.eyebrow {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  color: #3977c5;
+}
+
+.welcome h1 {
+  font-size: clamp(30px, 6vw, 42px);
+  font-weight: 750;
+  letter-spacing: -1.5px;
+  line-height: 1.15;
+}
+
+.welcome p {
+  margin-top: 8px;
+  font-size: 15px;
+  color: #77818d;
+}
+
+/* Фильтр категорий */
+
+.category-filter {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 2px 0 8px;
+  margin-bottom: 22px;
+  scrollbar-width: none;
+}
+
+.category-filter::-webkit-scrollbar {
+  display: none;
+}
+
+.category-button {
+  flex-shrink: 0;
+  padding: 11px 17px;
+  border: 1px solid #e3e8ed;
+  border-radius: 24px;
+  background: #ffffff;
+  color: #53606e;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background 0.2s, color 0.2s;
+}
+
+.category-button.active {
+  background: #153d60;
+  border-color: #153d60;
+  color: #ffffff;
+}
+
+/* Заголовок каталога */
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.section-heading h2 {
+  font-size: 21px;
+  letter-spacing: -0.5px;
+}
+
+.section-heading span {
+  font-size: 12px;
+  color: #87919d;
+}
+
+/* Сетка круизов */
+
+.cruise-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+
+/* Карточка круиза */
+
+.cruise-card {
+  overflow: hidden;
+  border-radius: 18px;
+  background: #ffffff;
+  border: 1px solid #e8edf2;
+}
+
+.cruise-image {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #dce5ed;
+}
+
+.cruise-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.season-label {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 7px 12px;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #153d60;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.cruise-content {
+  padding: 16px;
+}
+
+.cruise-content h3 {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.4px;
+}
+
+.cruise-content p {
+  margin-top: 6px;
+  color: #77818d;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.cruise-duration {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 13px;
+  color: #687787;
+  font-size: 13px;
+}
+
+.cruise-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid #edf0f3;
+}
+
+.cruise-price {
+  font-size: 19px;
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+.primary-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 12px 16px;
+  border: none;
+  border-radius: 10px;
+  background: #153d60;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  transition: background 0.2s;
+}
+
+.primary-button:hover {
+  background: #24577f;
+}
+
+.primary-button:active {
+  transform: scale(0.98);
+}
+
+/* Адаптация под большие экраны */
+
+@media (min-width: 600px) {
+  .home-page {
+    padding: 30px 24px 50px;
+  }
+
+  .cruise-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 950px) {
+  .cruise-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+
+/* Нижняя навигация */
+
+.app {
+  padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+}
+
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 100;
+
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+
+  width: 100%;
+  max-width: 1100px;
+  padding: 10px 6px;
+  padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+
+  background: #ffffff;
+  border-top: 1px solid #e8edf2;
+  box-shadow: 0 -4px 20px rgba(21, 61, 96, 0.04);
+}
+
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 48px;
+  color: #8995a2;
+  font-size: 10px;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+.nav-item.active {
+  color: #153d60;
+  font-weight: 700;
+}
+
+/* Внутренние страницы */
+
+.inner-page {
+  padding: 24px 16px;
+}
+
+.inner-page h1 {
+  font-size: 30px;
+  letter-spacing: -1px;
+}
+
+.inner-page > p {
+  margin-top: 8px;
+  color: #77818d;
+  font-size: 15px;
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 50px 20px;
+  margin-top: 24px;
+  border: 1px solid #e8edf2;
+  border-radius: 18px;
+  background: #ffffff;
+  text-align: center;
+}
+
+.empty-state > svg {
+  color: #3977c5;
+}
+
+.empty-state h2 {
+  font-size: 20px;
+}
+
+.empty-state p {
+  color: #77818d;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.empty-state .primary-button {
+  margin-top: 10px;
+}
+
+/* Компактный мобильный интерфейс */
+
+@media (max-width: 599px) {
+  .app-header {
+    padding: 12px 16px;
+  }
+
+  .home-page {
+    padding-top: 18px;
+  }
+
+  .welcome {
+    margin-bottom: 18px;
+  }
+
+  .category-filter {
+    margin-bottom: 16px;
+  }
+
+  .cruise-content {
+    padding: 14px;
+  }
+
+  .cruise-duration {
+    margin-top: 10px;
+  }
+
+  .cruise-footer {
+    margin-top: 12px;
+    padding-top: 12px;
+  }
+}
+
+
+/* Расписание */
+
+.schedule-filters {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 22px;
+  margin-bottom: 24px;
+}
+
+.quick-dates {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.date-button {
+  min-height: 44px;
+  padding: 10px;
+  border: 1px solid #e3e8ed;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #53606e;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.date-button.active {
+  background: #153d60;
+  border-color: #153d60;
+  color: #ffffff;
+}
+
+.schedule-input {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 10px 14px;
+  border: 1px solid #e3e8ed;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #687787;
+}
+
+.schedule-input input,
+.schedule-input select {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  color: #18212b;
+  font-size: 14px;
+}
+
+.schedule-filters .category-filter {
+  margin-bottom: 0;
+}
+
+.available-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #53606e;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.available-checkbox input {
+  width: 17px;
+  height: 17px;
+  accent-color: #153d60;
+}
+
+.departure-list {
+  display: grid;
+  gap: 12px;
+}
+
+/* Карточка отправления */
+
+.departure-card {
+  padding: 15px;
+  border: 1px solid #e8edf2;
+  border-radius: 16px;
+  background: #ffffff;
+}
+
+.departure-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.departure-time {
+  flex-shrink: 0;
+  font-size: 24px;
+  font-weight: 750;
+  letter-spacing: -0.8px;
+  font-variant-numeric: tabular-nums;
+  color: #153d60;
+}
+
+.departure-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.departure-info h3 {
+  font-size: 15px;
+  line-height: 1.35;
+  margin-bottom: 7px;
+}
+
+.departure-meta {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 5px;
+  font-size: 12px;
+  color: #77818d;
+}
+
+.departure-meta svg {
+  flex-shrink: 0;
+}
+
+.departure-thumbnail {
+  flex-shrink: 0;
+  width: 64px;
+  height: 64px;
+  border-radius: 9px;
+  object-fit: cover;
+}
+
+.departure-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid #edf0f3;
+}
+
+.departure-price {
+  font-size: 18px;
+  font-weight: 750;
+}
+
+.seat-status {
+  margin-top: 4px;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.seat-status.available {
+  color: #26845a;
+}
+
+.seat-status.few {
+  color: #b87924;
+}
+
+.seat-status.sold-out {
+  color: #8995a2;
+}
+
+.primary-button:disabled {
+  background: #e8edf2;
+  color: #8995a2;
+  cursor: not-allowed;
+}
+
+.nav-item:focus-visible {
+  outline: 2px solid #3977c5;
+  outline-offset: -2px;
+  border-radius: 10px;
+}
+
+@media (max-width: 360px) {
+  .departure-thumbnail {
+    display: none;
+  }
+
+  .departure-time {
+    font-size: 21px;
+  }
+
+  .departure-footer .primary-button {
+    padding: 10px;
+    font-size: 12px;
+  }
+}
+
+@media (min-width: 800px) {
+  .departure-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+
+/* Страница круиза */
+
+.back-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+  margin-bottom: 14px;
+  border: none;
+  background: transparent;
+  color: #153d60;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cruise-detail-page {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.cruise-detail-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 18px;
+}
+
+.cruise-detail-content {
+  padding-top: 20px;
+}
+
+.cruise-detail-content h1 {
+  font-size: 26px;
+  line-height: 1.25;
+  letter-spacing: -0.5px;
+}
+
+.cruise-detail-duration {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 12px;
+  font-size: 14px;
+  color: #687787;
+}
+
+.cruise-detail-description {
+  margin-top: 16px;
+  font-size: 15px;
+  line-height: 1.65;
+  color: #53606e;
+}
+
+/* Выбор отправления */
+
+.booking-section {
+  margin-top: 24px;
+}
+
+.booking-section h2 {
+  margin-bottom: 12px;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.booking-section .schedule-input {
+  margin-top: 10px;
+}
+
+.departure-time-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.departure-time-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 72px;
+  padding: 10px 5px;
+  border: 1px solid #dfe5eb;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #153d60;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.departure-time-option strong {
+  font-size: 19px;
+  font-variant-numeric: tabular-nums;
+}
+
+.departure-time-option span {
+  font-size: 12px;
+  color: #687787;
+}
+
+.departure-time-option.selected {
+  border-color: #153d60;
+  background: #eaf2f8;
+  box-shadow: inset 0 0 0 1px #153d60;
+}
+
+.departure-time-option:disabled {
+  background: #eef0f2;
+  color: #a0a9b2;
+  cursor: not-allowed;
+}
+
+.booking-empty {
+  padding: 20px;
+  border-radius: 14px;
+  background: #ffffff;
+  color: #687787;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.booking-pier {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 14px;
+  background: #ffffff;
+  color: #153d60;
+}
+
+.booking-pier svg {
+  flex-shrink: 0;
+}
+
+.booking-pier p {
+  margin-top: 5px;
+  font-size: 13px;
+  color: #687787;
+}
+
+.booking-few-seats {
+  margin-top: 10px;
+  font-size: 13px;
+  color: #b87924;
+}
+
+/* Итоговый блок */
+
+.booking-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 24px;
+  padding: 16px;
+  border: 1px solid #e3e8ed;
+  border-radius: 16px;
+  background: #ffffff;
+}
+
+.booking-summary > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.booking-summary span {
+  font-size: 12px;
+  color: #687787;
+}
+
+.booking-summary strong {
+  font-size: 22px;
+  color: #153d60;
+}
+
+/* Оформление заказа */
+
+.booking-order-card {
+  margin-top: 18px;
+  padding: 16px;
+  border: 1px solid #e3e8ed;
+  border-radius: 18px;
+  background: #ffffff;
+}
+
+.booking-order-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 14px;
+}
+
+.booking-order-card h2 {
+  margin-bottom: 12px;
+  font-size: 19px;
+}
+
+.booking-order-card .departure-meta {
+  margin-top: 8px;
+  font-size: 14px;
+}
+
+@media (max-width: 360px) {
+  .booking-summary {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .cruise-detail-content h1 {
+    font-size: 23px;
+  }
+}
+
+
+/* Компактная карточка заказа */
+
+.booking-page {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.compact-order-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 18px;
+  padding: 12px;
+  background: #ffffff;
+  border: 1px solid #e3e8ed;
+  border-radius: 16px;
+}
+
+.compact-order-image {
+  display: block;
+  width: 100px;
+  height: 90px;
+  flex-shrink: 0;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.compact-order-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.compact-order-info h2 {
+  font-size: 16px;
+  line-height: 1.35;
+  margin-bottom: 8px;
+}
+
+.compact-order-info .departure-meta {
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+/* Тарифы */
+
+.ticket-tariffs-card {
+  padding: 0 16px;
+  background: #ffffff;
+  border: 1px solid #e3e8ed;
+  border-radius: 16px;
+}
+
+.ticket-counter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 82px;
+  padding: 16px 0;
+  border-bottom: 1px solid #edf0f3;
+}
+
+.ticket-counter:last-child {
+  border-bottom: none;
+}
+
+.ticket-tariff h3 {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.ticket-tariff span {
+  font-size: 14px;
+  color: #687787;
+}
+
+.ticket-tariff p {
+  margin-top: 5px;
+  font-size: 12px;
+  color: #8995a2;
+}
+
+/* Счётчики */
+
+.counter-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.counter-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid #dfe5eb;
+  border-radius: 11px;
+  background: #ffffff;
+  color: #153d60;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.counter-button:active:not(:disabled) {
+  background: #eaf2f8;
+}
+
+.counter-button:disabled {
+  color: #b7c0c9;
+  background: #f5f6f8;
+  cursor: not-allowed;
+}
+
+.counter-value {
+  min-width: 24px;
+  text-align: center;
+  font-size: 18px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Условия тарифов */
+
+.tariff-conditions-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 0;
+  border: none;
+  background: transparent;
+  color: #687787;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.tariff-conditions-button svg {
+  flex-shrink: 0;
+}
+
+.tariff-conditions {
+  padding: 14px;
+  background: #eaf2f8;
+  border-radius: 12px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #53606e;
+}
+
+/* Итоговая стоимость */
+
+.checkout-summary {
+  margin-top: 20px;
+  padding: 16px;
+  background: #ffffff;
+  border: 1px solid #e3e8ed;
+  border-radius: 16px;
+}
+
+.checkout-summary-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+  font-size: 14px;
+}
+
+.checkout-summary-row span {
+  color: #687787;
+}
+
+.checkout-total {
+  padding-top: 14px;
+  border-top: 1px solid #edf0f3;
+  font-size: 20px;
+}
+
+.checkout-total strong:last-child {
+  color: #153d60;
+  font-size: 25px;
+  font-variant-numeric: tabular-nums;
+}
+
+.checkout-button {
+  width: 100%;
+  min-height: 48px;
+  justify-content: center;
+}
+
+@media (max-width: 360px) {
+  .compact-order-image {
+    width: 80px;
+    height: 80px;
+  }
+
+  .counter-controls {
+    gap: 6px;
+  }
+
+  .counter-button {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+/* CHECKOUT PAGE */
+
+.checkout-page {
+  padding-bottom: 32px;
+}
+
+.checkout-section {
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 18px;
+  margin-top: 16px;
+}
+
+.checkout-section h2 {
+  font-size: 18px;
+  margin: 0 0 16px;
+}
+
+.checkout-ticket-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  font-size: 14px;
+}
+
+.checkout-ticket-row+.checkout-ticket-row {
+  border-top: 1px solid #edf0f3;
+}
+
+.checkout-ticket-row strong {
+  white-space: nowrap;
+}
+
+.checkout-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.checkout-field span {
+  font-size: 13px;
+  font-weight: 500;
+  color: #475569;
+}
+
+.checkout-field input,
+.checkout-field select,
+.checkout-field textarea,
+.promo-input-row input {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  background: #f7f8fa;
+  border: 1px solid #e1e6eb;
+  border-radius: 12px;
+  padding: 14px;
+  font-family: inherit;
+  font-size: 16px;
+  color: #172b3d;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.checkout-field input:focus,
+.checkout-field select:focus,
+.checkout-field textarea:focus,
+.promo-input-row input:focus {
+  border-color: #153d60;
+}
+
+.checkout-hint {
+  color: #7b8794;
+  font-size: 12px;
+  line-height: 1.5;
+  margin: 8px 0 0;
+}
+
+.promo-toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #153d60;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.promo-toggle span {
+  flex: 1;
+  text-align: left;
+}
+
+.promo-content {
+  margin-top: 16px;
+}
+
+.promo-input-row {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.promo-input-row input {
+  flex: 1;
+}
+
+.promo-apply {
+  border: 0;
+  border-radius: 12px;
+  padding: 0 14px;
+  background: #eaf0f6;
+  color: #153d60;
+  font-family: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.checkout-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #475569;
+  cursor: pointer;
+}
+
+.checkout-consent+.checkout-consent {
+  margin-top: 14px;
+}
+
+.checkout-consent input {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  margin: 1px 0 0;
+  accent-color: #153d60;
+}
+
+.checkout-page .checkout-summary {
+  margin-top: 16px;
+}
+
+.checkout-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+/* Order success page */
+
+.success-page {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.success-heading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+  padding: 28px 12px;
+}
+
+.success-heading svg {
+  color: #16a34a;
+}
+
+.success-heading h1 {
+  margin: 0;
+  font-size: 25px;
+}
+
+.success-heading p {
+  margin: 0;
+  color: #64748b;
+  font-size: 14px;
+}
+
+.success-page .primary-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.success-page .payment-cancel {
+  box-sizing: border-box;
+  text-align: center;
+  text-decoration: none;
+}
+/* My tickets page */
+
+.orders-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,
+      minmax(min(100%, 300px), 1fr));
+  gap: 16px;
+}
+
+.saved-order-card {
+  background: #ffffff;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid #e5e7eb;
+}
+
+.saved-order-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.saved-order-content {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+}
+
+.saved-order-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.order-status {
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: #eaf0f6;
+  color: #153d60;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.order-test {
+  color: #64748b;
+  font-size: 12px;
+}
+
+.saved-order-content h2 {
+  margin: 0;
+  font-size: 19px;
+  line-height: 1.3;
+}
+
+.saved-order-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 0;
+  border-top: 1px solid #e5e7eb;
+  margin-top: 4px;
+}
+
+.saved-order-summary span {
+  color: #64748b;
+  font-size: 14px;
+}
+
+.saved-order-summary strong {
+  color: #153d60;
+  font-size: 19px;
+}
+
+.saved-order-content .primary-button {
+  display: flex;
+  justify-content: center;
+  text-align: center;
+}
+
+/* Electronic tickets */
+
+.ticket-details-page {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 12px;
+}
+
+.ticket-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ticket-topbar .back-button {
+  margin: 0;
+  text-decoration: none;
+}
+
+.ticket-pagination {
+  color: #64748b;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.electronic-ticket {
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  background: #ffffff;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid #e5e7eb;
+  box-sizing: border-box;
+  touch-action: pan-y;
+}
+
+.electronic-ticket-header {
+  padding: 14px 16px;
+  background: #153d60;
+  color: #ffffff;
+}
+
+.electronic-ticket-header span {
+  font-size: 12px;
+  opacity: 0.8;
+}
+
+.electronic-ticket-header h1 {
+  margin: 5px 0 0;
+  font-size: 22px;
+  line-height: 1.25;
+  color: #ffffff;
+}
+
+.electronic-ticket-content {
+  padding: 16px;
+}
+
+.ticket-info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 10px;
+}
+
+.ticket-info-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ticket-info-item span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  color: #64748b;
+}
+
+.ticket-info-item strong {
+  font-size: 14px;
+  color: #153d60;
+}
+
+.ticket-pier {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid #e5e7eb;
+  color: #153d60;
+}
+
+.ticket-pier svg {
+  flex-shrink: 0;
+}
+
+.ticket-pier span {
+  display: block;
+  font-size: 12px;
+  color: #64748b;
+  margin-bottom: 4px;
+}
+
+.ticket-pier strong {
+  font-size: 15px;
+}
+
+.ticket-pier p {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: #64748b;
+}
+
+.ticket-perforation {
+  position: relative;
+  border-top: 2px dashed #dfe3e8;
+  margin: 0 18px;
+}
+
+.ticket-perforation::before,
+.ticket-perforation::after {
+  content: '';
+  position: absolute;
+  top: -10px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #f4f6f8;
+}
+
+.ticket-perforation::before {
+  left: -28px;
+}
+
+.ticket-perforation::after {
+  right: -28px;
+}
+
+.ticket-qr-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 12px 12px;
+  text-align: center;
+}
+
+.ticket-qr-section svg {
+  display: block;
+  width: 180px;
+  max-width: 100%;
+  height: auto;
+}
+
+.ticket-number {
+  font-size: 11px;
+  color: #153d60;
+  overflow-wrap: anywhere;
+}
+
+.ticket-qr-section p {
+  margin: 0;
+  font-size: 11px;
+  color: #64748b;
+}
+
+.ticket-navigation {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+.ticket-navigation-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  border: 1px solid #dfe3e8;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #153d60;
+  cursor: pointer;
+}
+
+.ticket-navigation-button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.ticket-dots {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ticket-dot {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: #cbd5e1;
+  cursor: pointer;
+}
+
+.ticket-dot.active {
+  background: #153d60;
+}
