@@ -1,5 +1,6 @@
+
 import { Headset } from 'lucide-react';
-import { HashRouter, Routes, Route } from 'react-router-dom';
+import { HashRouter, Routes, Route, Navigate } from 'react-router-dom';
 
 import HomePage from './pages/HomePage';
 import SchedulePage from './pages/SchedulePage';
@@ -67,6 +68,11 @@ export default function App() {
           <Route
             path="/tickets/:orderId"
             element={<TicketDetailsPage />}
+          />
+
+          <Route
+            path="*"
+            element={<Navigate to="/" replace />}
           />
         </Routes>
 
